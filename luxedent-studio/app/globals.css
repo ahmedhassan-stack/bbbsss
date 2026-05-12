@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-primary: #0F172A;
+    --brand-secondary: #67E8F9;
+    --brand-accent: #5EEAD4;
+    --brand-background: #F8FAFC;
+    --brand-text: #1E293B;
+    --brand-muted: #94A3B8;
+  }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-brand-background text-brand-text font-sans antialiased; }
+  *:focus-visible { @apply outline-2 outline-brand-accent outline-offset-2 rounded; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
